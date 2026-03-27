@@ -1,0 +1,74 @@
+[project]
+name = "ai-model-selector"
+version = "0.1.0"
+description = "Expert system for AI model selection with multi-objective optimization"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "AI Model Selector Team"}
+]
+keywords = ["ai", "llm", "model-selection", "orchestration"]
+
+dependencies = [
+    "pydantic>=2.5",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.109",
+    "uvicorn>=0.27",
+]
+llm = [
+    "openai>=1.10",
+    "anthropic>=0.18",
+    "httpx>=0.26",
+]
+storage = [
+    "sqlalchemy>=2.0",
+    "aiosqlite>=0.19",
+    "redis>=5.0",
+]
+full = [
+    "ai-model-selector[api,llm,storage]",
+    "structlog>=24.1",
+    "prometheus-client>=0.19",
+    "tenacity>=8.2",
+    "numpy>=1.26",
+]
+dev = [
+    "pytest>=7.4",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.1",
+    "mypy>=1.8",
+    "ruff>=0.1",
+]
+
+[project.scripts]
+ai-selector = "ai_model_selector.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ai_model_selector"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

@@ -1,0 +1,146 @@
+# Configuración para pruebas SIN API keys (Mock Mode)
+# Este archivo permite probar el sistema sin necesidad de APIs reales
+
+app:
+  name: "AI Model Selector - Demo Mode"
+  environment: "development"
+  debug: true
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 1
+  reload: true
+  cors_origins:
+    - "*"
+
+logging:
+  level: "INFO"
+  format: "text"  # Más legible en consola
+  output: "stdout"
+
+# Modelos MOCK (no requieren API keys)
+models:
+  mock-fast:
+    name: "mock-fast"
+    provider: "mock"
+    capabilities: ["text", "code", "qa"]
+    pricing:
+      input: 0.0001
+      output: 0.0003
+    rate_limits:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    timeout: 5
+    tier: "basic"
+
+  mock-standard:
+    name: "mock-standard"
+    provider: "mock"
+    capabilities: ["text", "code", "reasoning", "creative"]
+    pricing:
+      input: 0.001
+      output: 0.003
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 50000
+    timeout: 10
+    tier: "standard"
+
+  mock-advanced:
+    name: "mock-advanced"
+    provider: "mock"
+    capabilities: ["text", "code", "reasoning", "creative", "multilingual"]
+    pricing:
+      input: 0.01
+      output: 0.03
+    rate_limits:
+      requests_per_minute: 100
+      tokens_per_minute: 10000
+    timeout: 30
+    tier: "advanced"
+
+# Clasificador
+classifier:
+  default_domain: "general"
+  default_complexity: "medium"
+  default_task_type: "generation"
+
+# Selector de estrategia
+strategy:
+  default_weights:
+    alpha: 0.50  # Error/Quality weight
+    beta: 0.30   # Cost weight
+    gamma: 0.20  # Latency weight
+  
+  # Configuración CASCADE
+  cascade:
+    confidence_threshold: 0.85
+    model_sequence:
+      - "mock-fast"
+      - "mock-standard"
+      - "mock-advanced"
+  
+  # Configuración ENSEMBLE
+  ensemble:
+    aggregation_method: "confidence_weighted"
+    min_agreement: 0.6
+    parallel_execution: true
+
+# Ejecutor
+executor:
+  max_retries: 2
+  retry_delay: 1.0
+  timeout: 30
+
+# Evaluador
+evaluator:
+  quality_weights:
+    coherence: 0.25
+    relevance: 0.25
+    completeness: 0.25
+    accuracy: 0.25
+
+# Feedback y aprendizaje
+feedback:
+  enabled: true
+  learning_rate: 0.05
+  min_samples: 5
+  convergence_threshold: 0.05
+
+# Presupuestos (muy permisivos para demo)
+budget:
+  max_cost_per_request: 10.0
+  max_latency_ms: 30000
+  daily_limit: 1000.0
+
+# Cache (deshabilitado para demo, no hay Redis)
+cache:
+  enabled: false
+  backend: "memory"
+  ttl: 3600
+
+# Base de datos (SQLite en memoria para demo)
+database:
+  url: "sqlite:///./demo.db"
+  pool_size: 5
+  max_overflow: 10
+
+# Métricas (deshabilitado para simplificar)
+metrics:
+  enabled: false
+  export_port: 9090
+  push_gateway: null
+
+# Rate limiting (muy permisivo para demo)
+rate_limits:
+  enabled: false
+  requests_per_minute: 1000
+
+# Features
+features:
+  enable_feedback_loop: true
+  enable_adaptive_learning: true
+  enable_arena_evaluation: true
+  enable_caching: false
+  enable_metrics: false
